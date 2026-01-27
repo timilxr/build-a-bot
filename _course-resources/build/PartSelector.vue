@@ -8,8 +8,8 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
-import availableParts from '../data/parts';
+import { computed, ref } from "vue";
+import availableParts from "../../src/data/parts";
 
 const parts = availableParts.heads;
 const selectedPartIndex = ref(0);
@@ -26,18 +26,12 @@ function getNextValidIndex(index, length) {
 }
 
 const selectNextPart = () => {
-  selectedPartIndex.value = getNextValidIndex(
-    selectedPartIndex.value,
-    parts.length,
-  );
+  selectedPartIndex.value = getNextValidIndex(selectedPartIndex.value, parts.length);
   console.log(selectedPart.value);
 };
 
 const selectPreviousPart = () => {
-  selectedPartIndex.value = getPreviousValidIndex(
-    selectedPartIndex.value,
-    parts.length,
-  );
+  selectedPartIndex.value = getPreviousValidIndex(selectedPartIndex.value, parts.length);
 };
 </script>
 
@@ -117,24 +111,24 @@ const selectPreviousPart = () => {
 
 .left .prev-selector:after,
 .right .prev-selector:after {
-  content: '\25B2'
+  content: "\25B2";
 }
 
 .left .next-selector:after,
 .right .next-selector:after {
-  content: '\25BC'
+  content: "\25BC";
 }
 
 .top .prev-selector:after,
 .bottom .prev-selector:after,
 .center .prev-selector:after {
-  content: '\25C4'
+  content: "\25C4";
 }
 
 .top .next-selector:after,
 .bottom .next-selector:after,
 .center .next-selector:after {
-  content: '\25BA'
+  content: "\25BA";
 }
 
 .center .prev-selector,
