@@ -2,33 +2,33 @@
   <div>
     <div class="top-row">
       <div class="top part">
-        <img v-bind:src="availableParts.heads[selectedHeadIndex].imageUrl" alt="head" />
-        <button class="prev-selector" v-on:click="selectPreviousHead()">&#9668;</button>
-        <button class="next-selector" v-on:click="selectNextHead()">&#9658;</button>
+        <img :src="availableParts.heads[selectedHeadIndex].imageUrl" alt="head" />
+        <button class="prev-selector" @click="selectPreviousHead()">&#9668;</button>
+        <button class="next-selector" @click="selectNextHead()">&#9658;</button>
       </div>
     </div>
     <div class="middle-row">
       <div class="left part">
-        <img v-bind:src="availableParts.arms[selectedLeftArmIndex].imageUrl" alt="left arm" />
-        <button class="prev-selector" v-on:click="selectPreviousLeftArm()">&#9650;</button>
-        <button class="next-selector" v-on:click="selectNextLeftArm()">&#9660;</button>
+        <img :src="availableParts.arms[selectedLeftArmIndex].imageUrl" alt="left arm" />
+        <button class="prev-selector" @click="selectPreviousLeftArm()">&#9650;</button>
+        <button class="next-selector" @click="selectNextLeftArm()">&#9660;</button>
       </div>
       <div class="center part">
-        <img v-bind:src="availableParts.torsos[selectedTorsoIndex].imageUrl" alt="torso" />
-        <button class="prev-selector" v-on:click="selectPreviousTorso()">&#9668;</button>
-        <button class="next-selector" v-on:click="selectNextTorso()">&#9658;</button>
+        <img :src="availableParts.torsos[selectedTorsoIndex].imageUrl" alt="torso" />
+        <button class="prev-selector" @click="selectPreviousTorso()">&#9668;</button>
+        <button class="next-selector" @click="selectNextTorso()">&#9658;</button>
       </div>
       <div class="right part">
-        <img v-bind:src="availableParts.arms[selectedRightArmIndex].imageUrl" alt="right arm" />
-        <button class="prev-selector" v-on:click="selectPreviousRightArm()">&#9650;</button>
-        <button class="next-selector" v-on:click="selectNextRightArm()">&#9660;</button>
+        <img :src="availableParts.arms[selectedRightArmIndex].imageUrl" alt="right arm" />
+        <button class="prev-selector" @click="selectPreviousRightArm()">&#9650;</button>
+        <button class="next-selector" @click="selectNextRightArm()">&#9660;</button>
       </div>
     </div>
     <div class="bottom-row">
       <div class="bottom part">
-        <img v-bind:src="availableParts.bases[selectedBaseIndex].imageUrl" alt="base" />
-        <button class="prev-selector" v-on:click="selectPreviousBase()">&#9668;</button>
-        <button class="next-selector" v-on:click="selectNextBase()">&#9658;</button>
+        <img :src="availableParts.bases[selectedBaseIndex].imageUrl" alt="base" />
+        <button class="prev-selector" @click="selectPreviousBase()">&#9668;</button>
+        <button class="next-selector" @click="selectNextBase()">&#9658;</button>
       </div>
     </div>
   </div>
