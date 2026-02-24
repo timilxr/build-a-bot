@@ -58,6 +58,7 @@
 <script>
 import parts from '../data/parts';
 import { toCurrency } from '../shared/formatters';
+import createdHookMixin from './created-hook-mixin';
 
 function getNextValidIndex(index, length) {
   const newIndex = index + 1;
@@ -71,6 +72,7 @@ function getPreviousValidIndex(index, length) {
 
 export default {
   name: 'RobotBuilder',
+  mixins: [createdHookMixin],
   data() {
     return {
       availableParts: parts,
