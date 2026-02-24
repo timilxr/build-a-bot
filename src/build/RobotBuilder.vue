@@ -55,7 +55,7 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import { computed, ref } from 'vue';
 import parts from '../data/parts';
 import { toCurrency } from '../shared/formatters';
@@ -70,118 +70,90 @@ function getPreviousValidIndex(index, length) {
   return (newIndex + length) % length;
 }
 
-export default {
-  name: 'RobotBuilder',
-  setup() {
-    const availableParts = parts;
-    const selectedHeadIndex = ref(0);
-    const selectedTorsoIndex = ref(0);
-    const selectedLeftArmIndex = ref(0);
-    const selectedRightArmIndex = ref(0);
-    const selectedBaseIndex = ref(0);
-    const cart = ref([]);
+const availableParts = parts;
+const selectedHeadIndex = ref(0);
+const selectedTorsoIndex = ref(0);
+const selectedLeftArmIndex = ref(0);
+const selectedRightArmIndex = ref(0);
+const selectedBaseIndex = ref(0);
+const cart = ref([]);
 
-    const selectedRobot = computed(() => ({
-      head: availableParts.heads[selectedHeadIndex.value],
-      torso: availableParts.torsos[selectedTorsoIndex.value],
-      leftArm: availableParts.arms[selectedLeftArmIndex.value],
-      rightArm: availableParts.arms[selectedRightArmIndex.value],
-      base: availableParts.bases[selectedBaseIndex.value],
-    }));
+const selectedRobot = computed(() => ({
+  head: availableParts.heads[selectedHeadIndex.value],
+  torso: availableParts.torsos[selectedTorsoIndex.value],
+  leftArm: availableParts.arms[selectedLeftArmIndex.value],
+  rightArm: availableParts.arms[selectedRightArmIndex.value],
+  base: availableParts.bases[selectedBaseIndex.value],
+}));
 
-    const addToCart = () => {
-      const robot = selectedRobot.value;
-      const cost = robot.head.cost +
+const addToCart = () => {
+  const robot = selectedRobot.value;
+  const cost = robot.head.cost +
         robot.torso.cost +
         robot.leftArm.cost +
         robot.rightArm.cost +
         robot.base.cost;
-      cart.value.push({ ...robot, cost });
-    };
-    const selectNextHead = () => {
-      selectedHeadIndex.value = getNextValidIndex(
-        selectedHeadIndex.value,
-        availableParts.heads.length,
-      );
-    };
-    const selectPreviousHead = () => {
-      selectedHeadIndex.value = getPreviousValidIndex(
-        selectedHeadIndex.value,
-        availableParts.heads.length,
-      );
-    };
-    const selectNextTorso = () => {
-      selectedTorsoIndex.value = getNextValidIndex(
-        selectedTorsoIndex.value,
-        availableParts.torsos.length,
-      );
-    };
-    const selectPreviousTorso = () => {
-      selectedTorsoIndex.value = getPreviousValidIndex(
-        selectedTorsoIndex.value,
-        availableParts.torsos.length,
-      );
-    };
-    const selectNextLeftArm = () => {
-      selectedLeftArmIndex.value = getNextValidIndex(
-        selectedLeftArmIndex.value,
-        availableParts.arms.length,
-      );
-    };
-    const selectPreviousLeftArm = () => {
-      selectedLeftArmIndex.value = getPreviousValidIndex(
-        selectedLeftArmIndex.value,
-        availableParts.arms.length,
-      );
-    };
-    const selectNextRightArm = () => {
-      selectedRightArmIndex.value = getNextValidIndex(
-        selectedRightArmIndex.value,
-        availableParts.arms.length,
-      );
-    };
-    const selectPreviousRightArm = () => {
-      selectedRightArmIndex.value = getPreviousValidIndex(
-        selectedRightArmIndex.value,
-        availableParts.arms.length,
-      );
-    };
-    const selectNextBase = () => {
-      selectedBaseIndex.value = getNextValidIndex(
-        selectedBaseIndex.value,
-        availableParts.bases.length,
-      );
-    };
-    const selectPreviousBase = () => {
-      selectedBaseIndex.value = getPreviousValidIndex(
-        selectedBaseIndex.value,
-        availableParts.bases.length,
-      );
-    };
-
-    return {
-      availableParts,
-      selectedHeadIndex,
-      selectedTorsoIndex,
-      selectedLeftArmIndex,
-      selectedRightArmIndex,
-      selectedBaseIndex,
-      cart,
-      selectedRobot,
-      toCurrency,
-      addToCart,
-      selectNextHead,
-      selectPreviousHead,
-      selectNextTorso,
-      selectPreviousTorso,
-      selectNextLeftArm,
-      selectPreviousLeftArm,
-      selectNextRightArm,
-      selectPreviousRightArm,
-      selectNextBase,
-      selectPreviousBase,
-    };
-  },
+  cart.value.push({ ...robot, cost });
+};
+const selectNextHead = () => {
+  selectedHeadIndex.value = getNextValidIndex(
+    selectedHeadIndex.value,
+    availableParts.heads.length,
+  );
+};
+const selectPreviousHead = () => {
+  selectedHeadIndex.value = getPreviousValidIndex(
+    selectedHeadIndex.value,
+    availableParts.heads.length,
+  );
+};
+const selectNextTorso = () => {
+  selectedTorsoIndex.value = getNextValidIndex(
+    selectedTorsoIndex.value,
+    availableParts.torsos.length,
+  );
+};
+const selectPreviousTorso = () => {
+  selectedTorsoIndex.value = getPreviousValidIndex(
+    selectedTorsoIndex.value,
+    availableParts.torsos.length,
+  );
+};
+const selectNextLeftArm = () => {
+  selectedLeftArmIndex.value = getNextValidIndex(
+    selectedLeftArmIndex.value,
+    availableParts.arms.length,
+  );
+};
+const selectPreviousLeftArm = () => {
+  selectedLeftArmIndex.value = getPreviousValidIndex(
+    selectedLeftArmIndex.value,
+    availableParts.arms.length,
+  );
+};
+const selectNextRightArm = () => {
+  selectedRightArmIndex.value = getNextValidIndex(
+    selectedRightArmIndex.value,
+    availableParts.arms.length,
+  );
+};
+const selectPreviousRightArm = () => {
+  selectedRightArmIndex.value = getPreviousValidIndex(
+    selectedRightArmIndex.value,
+    availableParts.arms.length,
+  );
+};
+const selectNextBase = () => {
+  selectedBaseIndex.value = getNextValidIndex(
+    selectedBaseIndex.value,
+    availableParts.bases.length,
+  );
+};
+const selectPreviousBase = () => {
+  selectedBaseIndex.value = getPreviousValidIndex(
+    selectedBaseIndex.value,
+    availableParts.bases.length,
+  );
 };
 </script>
 
